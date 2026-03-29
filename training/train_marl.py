@@ -137,7 +137,7 @@ def main() -> None:
             wandb.log({"final_eval": eval_results})
             wandb.finish()
         except Exception:
-            pass
+            log.debug("WandB final log/finish failed", exc_info=True)
 
     log.info("Training pipeline complete.")
 
