@@ -221,12 +221,12 @@ class QMIXAttacker:
         ckpt = torch.load(path, map_location="cpu", weights_only=True)
         self.q_network.load_state_dict(ckpt["q_network"])
         self.mixing_network.load_state_dict(ckpt["mixing_network"])
-        
+
         if "target_q_network" in ckpt:
             self.target_q_network.load_state_dict(ckpt["target_q_network"])
         else:
             self.target_q_network.load_state_dict(self.q_network.state_dict())
-            
+
         if "target_mixing_network" in ckpt:
             self.target_mixing_network.load_state_dict(ckpt["target_mixing_network"])
         else:

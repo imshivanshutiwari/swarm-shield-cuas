@@ -76,7 +76,7 @@ class WandBCallback:
             if wandb.run is not None:
                 wandb.log(metrics, step=step if step is not None else self._step)
         except Exception:
-            pass
+            log.debug("WandB logging failed", exc_info=True)
         self._step += 1
 
     def on_episode_end(self, episode: int, metrics: Dict[str, Any]) -> None:

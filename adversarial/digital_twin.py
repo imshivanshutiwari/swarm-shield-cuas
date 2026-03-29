@@ -5,6 +5,9 @@ import numpy as np
 
 from adversarial.attacker_agent import QMIXAttacker
 from envs.cuas_env import CUASEnv
+from utils.logger import get_logger
+
+log = get_logger("digital_twin")
 
 
 def _safe_wandb_log(metrics: Dict[str, Any], step: int) -> None:
@@ -15,7 +18,7 @@ def _safe_wandb_log(metrics: Dict[str, Any], step: int) -> None:
         if wandb.run is not None:
             wandb.log(metrics, step=step)
     except Exception:
-        pass
+        log.debug("WandB logging failed", exc_info=True)
 
 
 class DigitalTwin:
